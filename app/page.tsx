@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 interface Profile {
@@ -84,12 +84,14 @@ export default function KostApp() {
   const [inviteRoomId, setInviteRoomId] = useState('');
 
   // State Pembayaran & Upload Bukti TF
-  const currentMonthLabel = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+  // Label bulan diisi setelah mount agar prerender tidak membaca jam sistem.
+  const [currentMonthLabel, setCurrentMonthLabel] = useState('');
   const [selectedRoomId, setSelectedRoomId] = useState('');
-  const [monthYear, setMonthYear] = useState(currentMonthLabel);
+  const [monthYear, setMonthYear] = useState('');
   const [payAmount, setPayAmount] = useState(800000);
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [autoReminders, setAutoReminders] = useState<Announcement[]>([]);
 
   // State Pengumuman Manual (Admin)
   const [annTitle, setAnnTitle] = useState('');
@@ -106,6 +108,14 @@ export default function KostApp() {
         if (parsed.room_id) setSelectedRoomId(String(parsed.room_id));
       }
     }
+  }, []);
+
+  useEffect(() => {
+    const label = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    startTransition(() => {
+      setCurrentMonthLabel(label);
+      setMonthYear((current) => current || label);
+    });
   }, []);
 
   const fetchAllData = async () => {
@@ -133,7 +143,9 @@ export default function KostApp() {
   }, [currentUser]);
 
   // --- GENERATE PENGUMUMAN PENGINGAT OTOMATIS H-1 & HARI H (KHUSUS KAMAR TERKAIT) ---
-  const buildAutoReminderAnnouncements = (): Announcement[] => {
+  useEffect(() => {
+    if (!currentMonthLabel) return;
+
     const today = new Date();
     const currentDay = today.getDate();
     const tomorrow = new Date(today);
@@ -186,12 +198,12 @@ export default function KostApp() {
         }
       });
 
-    return autoList;
-  };
+    startTransition(() => setAutoReminders(autoList));
+  }, [rooms, payments, currentMonthLabel]);
 
   // Gabungkan Pengumuman Otomatis (Tagihan H-1/Hari H) + Pengumuman Manual dari Database
   const combinedAnnouncements: Announcement[] = [
-    ...buildAutoReminderAnnouncements(),
+    ...autoReminders,
     ...announcements,
   ];
 
