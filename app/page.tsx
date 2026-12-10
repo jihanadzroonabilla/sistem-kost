@@ -549,6 +549,14 @@ export default function KostApp() {
   const visiblePayments =
     currentUser.role === 'admin' ? payments : payments.filter((p) => p.room_id === currentUser.room_id);
   const autoReminderCount = visibleAnnouncements.filter((a) => a.is_auto_reminder).length;
+  const occupiedRoomCount = rooms.filter((r) => r.status === 'terisi').length;
+  const monthlyIncome = payments
+    .filter(
+      (p) =>
+        p.status === 'Lunas' &&
+        p.month_year.toLowerCase() === currentMonthLabel.toLowerCase()
+    )
+    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
@@ -615,7 +623,33 @@ export default function KostApp() {
               )}
             </button>
           </div>
-        ) : (
+        ) : null}
+
+        {currentUser.role === 'admin' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+              <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Pemasukan Bulan Ini</p>
+              <p className="text-2xl font-bold text-emerald-700 mt-1">
+                Rp {monthlyIncome.toLocaleString('id-ID')}
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                Total pembayaran berstatus Lunas periode {currentMonthLabel}
+              </p>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+              <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Kamar Terisi</p>
+              <p className="text-2xl font-bold text-slate-800 mt-1">
+                {occupiedRoomCount}
+                <span className="text-base font-medium text-slate-400"> / {rooms.length}</span>
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                {Math.max(rooms.length - occupiedRoomCount, 0)} kamar masih kosong
+              </p>
+            </div>
+          </div>
+        )}
+
+        {currentUser.role !== 'admin' && (
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <p className="text-xs text-slate-500">Kamar Anda Saat Ini</p>
