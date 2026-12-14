@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# sistem-kost
+Website untuk pengelolaan dan pembayaran sewa kamar kost. Aplikasi web sistem informasi manajemen kost bagi pemilik (Admin) dan penghuni berbasis Next.js yang terintegrasi dengan Supabase sebagai database, autentikasi, dan penyimpanan bukti transfer secara real-time.
 
-## Getting Started
+## Tautan Web App
+https://sistem-kost-wpev.vercel.app/
 
-First, run the development server:
+## Tech Stack
+1. Next.js (App Router, TypeScript, React)
+2. Supabase (PostgreSQL Database, Authentication, & Storage)
+3. Tailwind CSS (Frontend UI)
+4. Vercel (Hosting & Deployment)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Screenshot
+<img width="956" height="539" alt="image" src="https://github.com/user-attachments/assets/6df8adff-7e2e-426d-90ec-0929aae6eb63" />
+<img width="953" height="418" alt="image" src="https://github.com/user-attachments/assets/83563696-4ab9-411b-997f-af9532028cfc" />
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cara Menggunakan Aplikasi
 
-## Learn More
+### Sebagai Penghuni Kost
+1. **Login / Daftar Akun:** Buka tautan Web App, masuk menggunakan email dan password akun penghuni, atau pilih tab **Daftar Penghuni Baru** untuk membuat akun.
+2. **Cek Informasi Kamar:** Pada halaman dashboard penghuni, lihat daftar ketersediaan kamar beserta tarif sewa per bulan.
+3. **Isi Form Pembayaran:** Pilih kamar yang disewa, tentukan bulan tagihan, dan masukkan nominal pembayaran sesuai tarif kamar.
+4. **Unggah Bukti Transfer:** Pilih file gambar/foto struk bukti transfer dari perangkat.
+5. **Kirim Pembayaran:** Klik tombol **Kirim Bukti Pembayaran**. Data transaksi akan otomatis tersimpan ke database Supabase dengan status awal *Pending* menunggu verifikasi pemilik kost.
 
-To learn more about Next.js, take a look at the following resources:
+### Sebagai Pemilik Kost (Admin)
+1. **Login Admin:** Masuk pada halaman utama menggunakan akun yang memiliki hak akses (*role*) Admin.
+2. **Pantau Ringkasan Dashboard:** Lihat kartu ringkasan total pemasukan dan jumlah kamar terisi maupun kosong yang diperbarui secara otomatis.
+3. **Verifikasi Pembayaran Masuk:** Pada bagian daftar pembayaran, periksa transaksi dari penghuni dan klik tombol lihat bukti transfer untuk mengecek keaslian pembayaran.
+4. **Setujui / Tolak Transaksi:** Klik tombol **Setujui (Approve)** jika pembayaran valid—status transaksi akan berubah menjadi lunas, status kamar otomatis ter-update menjadi *Terisi*, dan total pemasukan bertambah.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Portofolio Lengkap
+Lihat detail project ini, termasuk Jurnal keputusan dan hasil penilaian industri di [Edusoft Portofolio](https://buktikarya.id/contributors/jihan-adzroo-nabilla)
